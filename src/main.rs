@@ -3,7 +3,11 @@ use std::process::ExitCode;
 use clap::Parser;
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-strace", version, about = "Linux x86_64 system call tracer using ptrace(2)")]
+#[command(
+    name = "cli-strace",
+    version,
+    about = "Linux x86_64 system call tracer using ptrace(2)"
+)]
 struct Cli {
     /// Print a summary table of syscall counts instead of per-call trace lines
     #[arg(short = 'c', long = "summary-only")]

@@ -157,9 +157,7 @@ pub mod linux_tracer {
 
             if libc::WIFSTOPPED(status) && (libc::WSTOPSIG(status) == (libc::SIGTRAP | 0x80)) {
                 let mut regs = MaybeUninit::<libc::user_regs_struct>::zeroed();
-                let res = unsafe {
-                    libc::ptrace(libc::PTRACE_GETREGS, pid, 0, regs.as_mut_ptr())
-                };
+                let res = unsafe { libc::ptrace(libc::PTRACE_GETREGS, pid, 0, regs.as_mut_ptr()) };
                 if res == 0 {
                     let regs = unsafe { regs.assume_init() };
                     let nr = regs.orig_rax;

@@ -38,7 +38,11 @@ pub fn simulate_trace(preset: &str, summary_only: bool) -> String {
             (59, "\"/bin/cat\", [\"cat\", \"notes.txt\"], envp", "0"),
             (257, "AT_FDCWD, \"notes.txt\", O_RDONLY", "3"),
             (5, "3, {st_mode=S_IFREG|0644, st_size=42}", "0"),
-            (9, "NULL, 131072, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS", "0x7f1000"),
+            (
+                9,
+                "NULL, 131072, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS",
+                "0x7f1000",
+            ),
             (0, "3, 0x7f1000, 131072", "42"),
             (1, "1, \"hello world\\n\", 42", "42"),
             (0, "3, 0x7f1000, 131072", "0"),
@@ -47,7 +51,11 @@ pub fn simulate_trace(preset: &str, summary_only: bool) -> String {
             (231, "0", "?"),
         ],
         "curl" => vec![
-            (59, "\"/usr/bin/curl\", [\"curl\", \"https://example.com\"], envp", "0"),
+            (
+                59,
+                "\"/usr/bin/curl\", [\"curl\", \"https://example.com\"], envp",
+                "0",
+            ),
             (41, "AF_INET, SOCK_STREAM, IPPROTO_TCP", "3"),
             (42, "3, {sin_family=AF_INET, sin_port=htons(443)}", "0"),
             (1, "3, \"GET / HTTP/1.1\\r\\n\", 78", "78"),
