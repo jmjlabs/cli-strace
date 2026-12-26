@@ -1,5 +1,8 @@
 use std::collections::BTreeMap;
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Default, Clone)]
 pub struct SyscallSummary {
     pub counts: BTreeMap<String, u64>,

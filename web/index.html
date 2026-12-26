@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-strace — x86_64 Syscall Trace Replay & Lookup | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly Sandbox)</div>
+      <h1>cli-strace</h1>
+      <p class="subtitle">Replays simulated Linux <code>x86_64</code> syscall traces through <code>cli-strace</code>'s real <code>syscall_name_x86_64</code> table and <code>SyscallSummary</code> formatter.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Trace Preset &amp; Lookup</span><span>Simulated ptrace</span></div>
+      <div class="preset-bar">
+        <button type="button" data-preset="echo">echo hello</button>
+        <button type="button" data-preset="ls">ls .</button>
+        <button type="button" data-preset="cat">cat notes.txt</button>
+        <button type="button" data-preset="curl">curl https://...</button>
+      </div>
+      <div class="field-group">
+        <label class="flag-chip"><input type="checkbox" id="flagC" /> -c summary table only</label>
+      </div>
+      <div class="field-group">
+        <label for="nrInput">Lookup x86_64 Syscall Number</label>
+        <input id="nrInput" type="number" min="0" value="59" />
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Syscall Name</div>
+        <div id="mLookup" class="metric-val">execve</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Syscall Trace &amp; Summary</span><span id="traceBadge">echo</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Total Calls</div><div id="mCalls" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">Unique Syscalls</div><div id="mUnique" class="metric-val">0</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-strace">github.com/jmjlabs/cli-strace</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
