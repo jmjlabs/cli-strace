@@ -92,7 +92,7 @@ pub fn simulate_trace(preset: &str, summary_only: bool) -> String {
     out.push_str(&summary.format_table());
 
     format!(
-        "{\"calls\":{},\"unique\":{},\"output\":\"{}\"}",
+        "{{\"calls\":{},\"unique\":{},\"output\":\"{}\"}}",
         events.len(),
         summary.counts.len(),
         escape_json(&out)
